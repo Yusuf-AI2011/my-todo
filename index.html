@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Focus Hub - Premium Productivity Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  
+  <div class="dashboard-wrapper">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <h2>Focus Hub</h2>
+          <p id="today-type">Bugun: Aniqlanmoqda...</p>
+        </div>
+      </div>
+      <div class="theme-toggle">
+        <button id="theme-btn" aria-label="Mavzuni o'zgartirish">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Motivational Quote Banner -->
+    <section class="glass-card quote-card">
+      <div class="quote-container">
+        <span class="quote-icon">💡</span>
+        <div class="quote-text-group">
+          <p id="quote-text" class="quote-text">"Har bir kichik qadam katta g'alabalarga olib boradi!"</p>
+          <span id="quote-author" class="quote-author">— Motivatsiya</span>
+        </div>
+        <button id="new-quote-btn" class="glow-btn ghost-sm" title="Yangi motivatsiya">Refresh</button>
+      </div>
+    </section>
+
+    <main class="grid-layout">
+      <!-- Left Column: Timer & Dynamic Schedule -->
+      <div class="col-left">
+        <!-- Glass Timer Card -->
+        <section class="glass-card timer-card">
+          <div class="card-header">
+            <span class="badge" id="mode-badge">Fokus Rejim</span>
+            <h3>Pomodoro Tracker</h3>
+          </div>
+          
+          <div class="timer-ring-container">
+            <div class="timer-value" id="timer">50:00</div>
+          </div>
+
+          <div class="timer-actions">
+            <button id="start-btn" class="glow-btn primary">Boshlash</button>
+            <button id="pause-btn" class="glow-btn secondary">Tanaffus</button>
+            <button id="reset-btn" class="glow-btn ghost">Nolga</button>
+          </div>
+
+          <div class="mode-tabs">
+            <button id="work-mode" class="tab-btn active">Dars (50m)</button>
+            <button id="break-mode" class="tab-btn">Dam olish (10m)</button>
+          </div>
+        </section>
+
+        <!-- Auto-Determined Schedule Card -->
+        <section class="glass-card schedule-card">
+          <div class="card-header">
+            <div>
+              <h3>Bugungi Aqlli Reja</h3>
+              <p class="subtitle" id="day-desc">Avtomatik moslashtirildi</p>
+            </div>
+            <span class="sub-badge" id="schedule-day-tag">...</span>
+          </div>
+          <div class="timeline" id="schedule-timeline">
+            <!-- Dynamic JavaScript content -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Interactive Tasks & Analytics -->
+      <div class="col-right">
+        <!-- Tasks Card -->
+        <section class="glass-card todo-card">
+          <div class="card-header">
+            <div>
+              <h3>Bugungi Topshiriqlar</h3>
+              <p class="subtitle">Bajarilgan ishlarga galochka qo'ying</p>
+            </div>
+            <span class="counter-badge" id="task-counter">0/0 (0%)</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
+          </div>
+
+          <div class="input-wrapper">
+            <select id="category-select" class="cat-dropdown">
+              <option value="oqish">📚 O'qish</option>
+              <option value="sport">🤸‍♂️ Sport (Calisthenics)</option>
+            </select>
+            <input type="text" id="task-input" placeholder="Vazifa nomini kiriting..." />
+            <button id="add-task-btn" class="glow-btn primary">+</button>
+          </div>
+
+          <ul id="task-list" class="styled-task-list"></ul>
+        </section>
+
+        <!-- Analytics / Results Chart Card -->
+        <section class="glass-card analytics-card">
+          <div class="card-header">
+            <div>
+              <h3>Natijalar Diagrammasi</h3>
+              <p class="subtitle">So'nggi 7 kunlik samaradorlik (bajarilgan vazifalar %)</p>
+            </div>
+            <span class="badge" id="streak-badge">🔥 Streak: 0 kun</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="productivityChart"></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
